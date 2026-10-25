@@ -1,0 +1,52 @@
+
+# ==============================
+# Python virtual environment
+# ==============================
+venv/
+.venv/
+env/
+
+# ==============================
+# Python cache files
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ==============================
+# VS Code settings
+# ==============================
+.vscode/
+
+# ==============================
+# Environment variables / secrets
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Generated stock market datasets
+# ==============================
+data/*.csv
+
+# ==============================
+# Logs and temporary files
+# ==============================
+*.log
+*.tmp
+*.bak
+
+# ==============================
+# Test and coverage files
+# ==============================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ==============================
+# Operating system files
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
