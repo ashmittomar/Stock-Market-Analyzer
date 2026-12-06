@@ -9,7 +9,15 @@ import yfinance as yf
 from flask import Flask, jsonify, request, send_from_directory
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.dummy import DummyClassifier
-from sklearn.metrics import balanced_accuracy_score
+from sklearn.metrics import (
+    accuracy_score,
+    balanced_accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
+    roc_auc_score,
+    confusion_matrix,
+)
 from sklearn.model_selection import train_test_split
 
 
@@ -361,6 +369,26 @@ def train_and_predict(indicators):
         y_test, test_predictions
     ) * 100
 
+    # Additional classification metrics calculated on the same
+    # chronological holdout set; the model itself is unchanged.
+    accuracy = accuracy_score(y_test, test_predictions) * 100
+    precision = precision_score(
+        y_test, test_predictions, zero_division=0
+    ) * 100
+    recall = recall_score(
+        y_test, test_predictions, zero_division=0
+    ) * 100
+    f1 = f1_score(
+        y_test, test_predictions, zero_division=0
+    ) * 100
+
+    probabilities_test = model.predict_proba(X_test)[:, list(model.classes_).index(1)]
+    roc_auc = (
+        roc_auc_score(y_test, probabilities_test) * 100
+        if y_test.nunique() == 2 else None
+    )
+    matrix = confusion_matrix(y_test, test_predictions, labels=[0, 1]).tolist()
+
     # Predict direction using the most recent available
     # row with all technical indicators.
     latest_features = indicators[FEATURES].replace(
@@ -405,6 +433,12 @@ def train_and_predict(indicators):
         "prediction": "UP" if predicted_class == 1 else "DOWN",
         "probability": round(confidence, 2),
         "balanced_accuracy": round(float(balanced_accuracy), 2),
+        "accuracy": round(float(accuracy), 2),
+        "precision": round(float(precision), 2),
+        "recall": round(float(recall), 2),
+        "f1_score": round(float(f1), 2),
+        "roc_auc": round(float(roc_auc), 2) if roc_auc is not None else None,
+        "confusion_matrix": matrix,
         "test_rows": int(len(X_test)),
         "importance": importance,
     }
@@ -561,15 +595,24 @@ def analyze_stock():
 
             "history": history,
 
+            
             "prediction": prediction_result["prediction"],
             "probability": prediction_result["probability"],
-            "balanced_accuracy": prediction_result[
-                "balanced_accuracy"
-            ],
+
+            # Model performance metrics
+            "accuracy": prediction_result["accuracy"],
+            "balanced_accuracy": prediction_result["balanced_accuracy"],
+            "precision": prediction_result["precision"],
+            "recall": prediction_result["recall"],
+            "f1_score": prediction_result["f1_score"],
+            "roc_auc": prediction_result["roc_auc"],
+            "confusion_matrix": prediction_result["confusion_matrix"],
+
             "test_rows": prediction_result["test_rows"],
             "importance": prediction_result["importance"],
 
             "prediction_horizon_days": PREDICTION_DAYS,
+
         }
 
         # Save a copy of the downloaded historical data.

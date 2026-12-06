@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f5f8f4">
+    <meta name="theme-color" content="#f4f5f6">
 
     <title>Stock Market Analyzer | Market Intelligence</title>
 
     <!-- Browser tab icon only -->
-    <link rel="icon" type="image/jpeg" href="/imagee.jpg">
+    <link rel="icon" type="image/png" href="/imagee.png">
 
     <link rel="stylesheet" href="/style.css">
     <script src="https://cdn.plot.ly/plotly-3.1.0.min.js"></script>
@@ -17,17 +17,18 @@
 
 <body>
     <header class="navbar">
-        <a href="#" class="brand">Stock Market <strong>Analyzer</strong></a>
+        <a href="#" class="brand"><strong>Stock Market Analyzer</strong></a>
 
         <nav>
             <a href="#overview">Overview</a>
             <a href="#charts">Market Analysis</a>
             <a href="#forecast">Prediction</a>
+            <a href="#model-performance">Model Performance</a>
         </nav>
 
         <div class="market-status">
             <span class="status-dot"></span>
-            Data-connected
+            <span>Market Data Connection</span>
         </div>
     </header>
 
@@ -36,16 +37,16 @@
         <!-- Hero section with the globe image -->
         <section class="hero">
             <div class="hero-content">
-                <p class="eyebrow">MARKET INTELLIGENCE PLATFORM</p>
+                <p class="eyebrow"><span class="eyebrow-line"></span> INDIAN EQUITY ANALYTICS</p>
 
                 <h1>
-                    See the market<br>
-                    <span>from a new perspective.</span>
+                    Understand markets.<br>
+                    <span>Read the signals.</span>
                 </h1>
 
                 <p class="hero-copy">
-                    Explore historical trends, technical indicators, and machine-learning
-                    forecasts for India's leading stocks.
+                    Explore historical price action, technical indicators and experimental
+                    machine-learning forecasts for India's leading listed companies.
                 </p>
 
                 <a href="#overview" class="hero-button">
@@ -55,7 +56,8 @@
 
             <div class="hero-visual">
                 <div class="image-frame">
-                    <img src="/imagee.jpg" alt="Global market analytics illustration" class="globe-image">
+                    <img src="/imagee.png" alt="3D financial analytics illustration with stock charts and rising market indicators" class="globe-image">
+                    <div class="image-glow"></div>
                 </div>
 
                 <div class="floating-card floating-card-top">
@@ -187,7 +189,7 @@
             </div>
 
             <button id="analyzeBtn" class="primary-btn">
-                Refresh analysis <span>↗</span>
+                <span class="button-icon">↻</span> Refresh analysis
             </button>
         </section>
 
@@ -324,18 +326,48 @@
             <article class="panel evaluation-card">
                 <p class="section-kicker">MODEL EVALUATION</p>
                 <h2 id="accuracy">—</h2>
-                <p class="evaluation-title">Holdout balanced accuracy</p>
+                <p class="evaluation-title">Balanced accuracy · holdout set</p>
 
                 <div class="soft-divider"></div>
 
-                <p class="metric-caption">TEST OBSERVATIONS</p>
-                <h3 id="testRows">—</h3>
-
+                <div class="evaluation-stat-row">
+                    <div><span class="metric-caption">TEST OBSERVATIONS</span><h3 id="testRows">—</h3></div>
+                    <div><span class="metric-caption">ROC-AUC</span><h3 id="rocAuc">—</h3></div>
+                </div>
                 <p class="evaluation-note">
-                    Evaluation on a later historical period not used for fitting
-                    the evaluation model.
+                    Metrics are calculated on a later chronological holdout period.
+                    Results may vary by stock and market period.
                 </p>
             </article>
+        </section>
+
+        <!-- Detailed model performance -->
+        <section class="section-heading" id="model-performance">
+            <div>
+                <p class="section-kicker">EVALUATION &amp; RELIABILITY</p>
+                <h2>Model performance metrics</h2>
+                <p>Holdout-set classification metrics for the five-session direction label.</p>
+            </div>
+        </section>
+
+        <section class="performance-grid">
+            <article class="performance-card"><span>Accuracy</span><strong id="accuracyScore">—</strong><small>Overall correct predictions</small></article>
+            <article class="performance-card"><span>Precision</span><strong id="precisionScore">—</strong><small>Correct positive predictions</small></article>
+            <article class="performance-card"><span>Recall</span><strong id="recallScore">—</strong><small>Positive cases identified</small></article>
+            <article class="performance-card"><span>F1-score</span><strong id="f1Score">—</strong><small>Precision / recall balance</small></article>
+        </section>
+
+        <section class="panel confusion-panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Confusion matrix</h3>
+                    <p>Actual vs. predicted class counts · class 0 = DOWN, class 1 = UP</p>
+                </div>
+                <span class="panel-tag">HOLDOUT RESULTS</span>
+            </div>
+            <div id="confusionMatrix" class="confusion-matrix">
+                <p class="metric-caption">Run an analysis to load the confusion matrix.</p>
+            </div>
         </section>
 
         <!-- Feature importance -->
@@ -373,9 +405,9 @@
 
     <!-- Footer -->
     <footer class="site-footer">
-        <a href="#" class="brand">Stock Market <strong>Analyzer</strong></a>
+        <a href="#" class="brand"> <strong>Stock Market Analyzer</strong></a>
 
-        <p>Designed and developed by <strong>Ashmit Tomar</strong></p>
+        <p>Designed &amp; developed by <strong>Ashmit Tomar</strong></p>
 
         <a href="#overview" class="back-to-top">Back to top ↑</a>
     </footer>
