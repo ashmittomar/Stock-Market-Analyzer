@@ -27,9 +27,6 @@ from sklearn.model_selection import train_test_split
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 WEBSITE_DIR = os.path.join(BASE_DIR, "website")
-DATA_DIR = os.path.join(BASE_DIR, "data")
-
-os.makedirs(DATA_DIR, exist_ok=True)
 
 app = Flask(
     __name__,
@@ -595,7 +592,6 @@ def analyze_stock():
 
             "history": history,
 
-            
             "prediction": prediction_result["prediction"],
             "probability": prediction_result["probability"],
 
@@ -612,16 +608,7 @@ def analyze_stock():
             "importance": prediction_result["importance"],
 
             "prediction_horizon_days": PREDICTION_DAYS,
-
         }
-
-        # Save a copy of the downloaded historical data.
-        # This is optional and does not drive stock selection.
-        safe_symbol = symbol.replace(".", "_").replace("&", "and")
-        output_path = os.path.join(
-            DATA_DIR, f"{safe_symbol}_indicators.csv"
-        )
-        indicators.to_csv(output_path, index_label="Date")
 
         return jsonify(response)
 
